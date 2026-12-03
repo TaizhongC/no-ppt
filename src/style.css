@@ -206,6 +206,13 @@ button.brand:not(:disabled):hover .brand-mark { background: color-mix(in srgb, v
 .slide { position: relative; width: 100%; overflow: hidden; container-type: inline-size; }
 .edit-slide { overflow: visible; }
 .slide-content, .crop-shade { position: absolute; inset: 0; overflow: hidden; }
+.stage:focus { outline: none; }
+.box-select-active { touch-action: none; cursor: crosshair; }
+.box-select-active .edit-slide .slide-layer, .box-select-active .edit-slide button { cursor: crosshair; }
+.text-selection-box {
+  position: absolute; z-index: 34; pointer-events: none; border: 1px solid var(--theme-accent);
+  background: color-mix(in srgb, var(--theme-accent) 14%, transparent);
+}
 .crop-shade { z-index: 35; pointer-events: none; }
 .crop-shade-window { position: absolute; box-shadow: 0 0 0 150vmax #00000044; }
 .inspector[inert] { opacity: .48; }
@@ -349,8 +356,16 @@ button.brand:not(:disabled):hover .brand-mark { background: color-mix(in srgb, v
 .field-row.geometry { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .layer-heading .layer-template { flex: 1; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .layer-groups { max-height: 34vh; overflow: auto; scrollbar-width: thin; }
-.property-group .layer-group-heading { margin: 9px 0 5px; color: var(--muted); }
-.layer-group-heading:first-child { margin-top: 0; }
+.layer-group + .layer-group { margin-top: 6px; }
+.layer-group-heading { display: flex; align-items: center; justify-content: space-between; color: var(--muted); }
+.layer-group-heading h3 { flex: 1; margin: 0; }
+.layer-group-toggle {
+  display: flex; align-items: center; gap: 5px; width: 100%; min-height: 26px;
+  padding: 2px 4px; text-align: left; color: inherit; background: transparent; border: 0; border-radius: 4px;
+}
+.layer-group-toggle:hover { background: #efefef; }
+.layer-group-toggle svg { width: 14px; height: 14px; }
+.layer-group-heading > .icon-button { width: 26px; height: 26px; }
 .layer-slots, .layer-list { display: grid; gap: 4px; }
 .layer-slots + .layer-list { margin-top: 4px; }
 .layer-item {

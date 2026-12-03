@@ -3,7 +3,7 @@ import { ImagePlus, Move } from 'lucide-react'
 import { useMedia } from './storage'
 import { layerTextFont, safeSrc, textAppearance } from './project'
 import { snapPosition } from './alignment'
-import { layerBounds, moveLayers } from './frames'
+import { frameIntersectsBox, layerBounds, moveLayers } from './frames'
 import { FrameControls } from './FrameControls'
 import { youtubeVideo } from './youtube'
 import { FileVideo, YouTubeMedia } from './VideoPlayback'
@@ -201,6 +201,89 @@ function Shape({ layer, strokeWidth }) {
   return <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={style} aria-hidden="true">{drawing}</svg>
 }
 
+export function SlideSelectionArea({ slide, slideMount, aspect, selectLayers, boxSelect, cropping, children, ...dragAndDrop }) {
+  const [selectionBox, setSelectionBox] = useState(null)
+  const boxDrag = useRef(null)
+
+  function startBox(event) {
+    if (event.button !== 0 || !event.isPrimary || cropping || !slideMount.current) return
+    if (!boxSelect && (event.pointerType === 'touch' || event.target.closest('.slide-layer, .frame-overlay, .crop-zoom'))) return
+    if (event.target.classList.contains('fit-area')) {
+      const bounds = event.target.getBoundingClientRect()
+      if (event.clientX >= bounds.left + event.target.clientWidth ||
+        event.clientY >= bounds.top + event.target.clientHeight) return
+    }
+    event.preventDefault()
+    event.stopPropagation()
+    boxDrag.current = { pointerId: event.pointerId, slideId: slide.id, x: event.clientX,
+      y: event.clientY, additive: event.shiftKey || event.ctrlKey || event.metaKey }
+    event.currentTarget.focus({ preventScroll: true })
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function boxAt(event, drag) {
+    if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 4) return null
+    drag.moved = true
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
+    const x = clamp(event.clientX, bounds.left, bounds.right)
+    const y = clamp(event.clientY, bounds.top, bounds.bottom)
+    return { left: Math.min(drag.x, x), top: Math.min(drag.y, y),
+      width: Math.abs(x - drag.x), height: Math.abs(y - drag.y) }
+  }
+
+  function moveBox(event) {
+    const drag = boxDrag.current
+    if (drag?.pointerId !== event.pointerId) return
+    const box = boxAt(event, drag)
+    const bounds = event.currentTarget.getBoundingClientRect()
+    setSelectionBox(box && { ...box, left: box.left - bounds.left, top: box.top - bounds.top })
+  }
+
+  function cancelBox(event) {
+    if (boxDrag.current?.pointerId !== event.pointerId) return
+    boxDrag.current = null
+    setSelectionBox(null)
+  }
+
+  function endBox(event) {
+    const drag = boxDrag.current
+    if (drag?.pointerId !== event.pointerId) return
+    const box = boxAt(event, drag)
+    cancelBox(event)
+    if (drag.slideId !== slide.id) return
+    const bounds = slideMount.current?.getBoundingClientRect()
+    let ids = []
+    if (box && bounds) {
+      const left = Math.max(box.left, bounds.left)
+      const top = Math.max(box.top, bounds.top)
+      const right = Math.min(box.left + box.width, bounds.right)
+      const bottom = Math.min(box.top + box.height, bounds.bottom)
+      if (left < right && top < bottom) {
+        const canvasBox = { x: (left - bounds.left) * 100 / bounds.width, y: (top - bounds.top) * 100 / bounds.height,
+          w: (right - left) * 100 / bounds.width, h: (bottom - top) * 100 / bounds.height }
+        ids = slide.layers.filter(layer => layer.type === 'text' && frameIntersectsBox(layer, canvasBox, aspect)).map(layer => layer.id)
+      }
+    }
+    selectLayers(ids, { additive: drag.additive })
+  }
+
+  function escapeBox(event) {
+    const drag = boxDrag.current
+    if (!drag || event.key !== 'Escape') return
+    event.preventDefault()
+    event.stopPropagation()
+    cancelBox(drag)
+    if (event.currentTarget.hasPointerCapture(drag.pointerId)) event.currentTarget.releasePointerCapture(drag.pointerId)
+  }
+
+  return <div {...dragAndDrop} tabIndex={-1} onPointerDownCapture={startBox} onPointerMove={moveBox}
+    onPointerUp={endBox} onPointerCancel={cancelBox} onLostPointerCapture={cancelBox} onKeyDown={escapeBox}>
+    {children}
+    {selectionBox && <div className="text-selection-box" aria-hidden="true" style={selectionBox} />}
+  </div>
+}
+
 export function Slide({ slide, project, mode, selected, select, onMove, onResize, editText, beginCrop, closeCrop,
   width, enabled = true, active = true, snap, cropping }) {
   const [guides, setGuides] = useState(null)
@@ -225,7 +308,7 @@ export function Slide({ slide, project, mode, selected, select, onMove, onResize
     style={{ backgroundColor: `var(--preview-background, ${slide.background})`,
       '--deck-font': JSON.stringify(slide.font || project.font) + ', sans-serif',
       fontFamily: 'var(--deck-font)', aspectRatio: project.aspect, width }}>
-    {mode === 'edit' ? <div className="slide-content">{content}</div> : content}
+    {editing ? <div className="slide-content">{content}</div> : content}
     {single && <FrameControls key={single.id} layer={single} draft={frameDraft?.get(single.id)} root={root} setDraft={setFrameDraft}
       cropping={cropping} slideAspect={project.aspect} onChange={onResize} closeCrop={closeCrop}
       snap={snap} otherLayers={slide.layers} setGuides={setGuides} />}

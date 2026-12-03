@@ -20,6 +20,20 @@ export function pointerDelta(layer, dx, dy) {
   return { x: cos * dx + sin * dy, y: -sin * dx + cos * dy }
 }
 
+export function frameIntersectsBox(layer, box, slideAspect) {
+  const halfW = box.w / 2, halfH = box.h / (2 * slideAspect)
+  const layerW = layer.w / 2, layerH = layer.h / (2 * slideAspect)
+  const dx = box.x + halfW - layer.x - layerW
+  const dy = (box.y - layer.y) / slideAspect + halfH - layerH
+  const unit = pointerDelta(layer, 1, 0)
+  const cos = Math.abs(unit.x), sin = Math.abs(unit.y)
+  const local = pointerDelta(layer, dx, dy)
+  return Math.abs(dx) <= halfW + layerW * cos + layerH * sin &&
+    Math.abs(dy) <= halfH + layerW * sin + layerH * cos &&
+    Math.abs(local.x) <= layerW + halfW * cos + halfH * sin &&
+    Math.abs(local.y) <= layerH + halfW * sin + halfH * cos
+}
+
 export function resizeFrame(layer, handle, dx, dy, viewport, lockAspect, image) {
   const local = pointerDelta(layer, dx, dy)
   const horizontal = handle.includes('e') ? 1 : handle.includes('w') ? -1 : 0

@@ -1,6 +1,6 @@
-import React, { useLayoutEffect, useRef } from 'react'
-import { AlignCenter, AlignLeft, AlignRight, ArrowDown, ArrowUp, Bold, ClipboardPaste, Copy, Crop, Image, Italic,
-  Plus, Square, Trash2, Type, Upload, Video } from 'lucide-react'
+import React, { useId, useLayoutEffect, useRef, useState } from 'react'
+import { AlignCenter, AlignLeft, AlignRight, ArrowDown, ArrowUp, Bold, ChevronDown, ChevronRight, ClipboardPaste, Copy, Crop,
+  Image, Italic, ListChecks, Plus, Square, Trash2, Type, Upload, Video } from 'lucide-react'
 import { canRestack, defaultTypography, fonts, layerCategory, layouts, motion, shapes, slotForLayer, textAppearance,
   textRole, textSlots } from './project'
 import { layerBounds, moveLayers } from './frames'
@@ -198,7 +198,28 @@ function ShapeProperties({ layer, change, previewTarget }) {
   </>
 }
 
-export function Inspector({ tab, setTab, slide, project, selected, selection, select, updateLayer, updateLayers, updateSlide,
+function LayerGroup({ name, items, selected, selectLayers, children }) {
+  const [expanded, setExpanded] = useState(true)
+  const contentId = useId()
+  const Chevron = expanded ? ChevronDown : ChevronRight
+  const selectLabel = 'Select all layers in ' + name
+  const selectedCount = items.filter(item => selected.has(item.id)).length
+  const allSelected = items.length > 0 && selectedCount === items.length
+  return <div className="layer-group">
+    <div className="layer-group-heading">
+      <h3><button type="button" className="layer-group-toggle" aria-label={name + ' layer group'}
+        aria-expanded={expanded} aria-controls={contentId}
+        onClick={() => setExpanded(value => !value)}><Chevron />{name}</button></h3>
+      <button type="button" className="icon-button" title={allSelected ? 'Deselect all layers in ' + name : selectLabel}
+        aria-label={selectLabel} aria-pressed={allSelected || (selectedCount ? 'mixed' : false)}
+        disabled={!items.length} onClick={event => selectLayers(items.map(item => item.id),
+          { additive: event.shiftKey || event.ctrlKey || event.metaKey, toggleGroup: true })}><ListChecks /></button>
+    </div>
+    <div id={contentId} hidden={!expanded}>{children}</div>
+  </div>
+}
+
+export function Inspector({ tab, setTab, slide, project, selected, selection, select, selectLayers, updateLayer, updateLayers, updateSlide,
   updateProject, slideMount, restack, removeSelectedLayers, textRef, replaceMedia, cropping, toggleCrop, copyLayer,
   pasteLayer, canPaste, addTextSlot }) {
   const layer = selection.length === 1 ? selection[0] : null
@@ -265,25 +286,25 @@ export function Inspector({ tab, setTab, slide, project, selected, selection, se
           </div>
         </div>
         <div className="layer-groups">
-          <h3 className="layer-group-heading">Text</h3>
-          <div className="layer-slots">
-            {textSlots.map(([slot, label]) => {
-              const item = roleLayers.get(slot)
-              return item ? layerButton(item, label) : <div className="layer-item missing-layer" key={slot}>
-                <Type /><span>{label}</span><button className="icon-button" type="button"
-                  title={'Add ' + label.toLowerCase()} aria-label={'Add ' + label.toLowerCase()}
-                  onClick={() => addTextSlot(slot)}><Plus /></button>
-              </div>
-            })}
-          </div>
-          {groups.text.length > 0 && <div className="layer-list">
-            {groups.text.map(item => layerButton(item, item.label || item.type))}
-          </div>}
+          <LayerGroup name="Text" items={[...roleLayers.values(), ...groups.text]} selected={selected} selectLayers={selectLayers}>
+            <div className="layer-slots">
+              {textSlots.map(([slot, label]) => {
+                const item = roleLayers.get(slot)
+                return item ? layerButton(item, label) : <div className="layer-item missing-layer" key={slot}>
+                  <Type /><span>{label}</span><button className="icon-button" type="button"
+                    title={'Add ' + label.toLowerCase()} aria-label={'Add ' + label.toLowerCase()}
+                    onClick={() => addTextSlot(slot)}><Plus /></button>
+                </div>
+              })}
+            </div>
+            {groups.text.length > 0 && <div className="layer-list">
+              {groups.text.map(item => layerButton(item, item.label || item.type))}
+            </div>}
+          </LayerGroup>
           {[['shape', 'Shapes'], ['media', 'Media']].map(([category, name]) => groups[category].length > 0 &&
-            <div key={category}>
-              <h3 className="layer-group-heading">{name}</h3>
+            <LayerGroup key={category} name={name} items={groups[category]} selected={selected} selectLayers={selectLayers}>
               <div className="layer-list">{groups[category].map(item => layerButton(item, item.label || item.type))}</div>
-            </div>)}
+            </LayerGroup>)}
         </div>
       </section>
       {layer ? <section className="property-group" key={layer.id}>

@@ -2,10 +2,11 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDown, ArrowUp, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Download, FilePlus2, FolderOpen,
-  History, ImagePlus, Layers, LayoutGrid, Link2, Magnet, Maximize, Minus, Package, Play, Plus, Redo2, Save, Square, Trash2, Type, Undo2, X,
+  History, ImagePlus, Layers, LayoutGrid, Link2, Magnet, Maximize, Minus, Package, Play, Plus, Redo2, Save, Square,
+  SquareDashedMousePointer, Trash2, Type, Undo2, X,
 } from 'lucide-react'
 import { Inspector } from './Inspector'
-import { Slide } from './Slide'
+import { Slide, SlideSelectionArea } from './Slide'
 import { SlideOrganizer } from './Organizer'
 import { useProjectHistory } from './history'
 import { duplicateSlide, insertLayers, isBundledDeck, isLegacyStarter, isMedia, layouts, loadBundledDeck, loadPreviews, makeSlide, makeTextSlot,
@@ -293,6 +294,7 @@ function App() {
   const [switching, setSwitching] = useState(false)
   const [slideId, setSlideId] = useState(null)
   const [selected, setSelected] = useState(() => new Set())
+  const [boxSelect, setBoxSelect] = useState(false)
   const [layerClipboard, setLayerClipboard] = useState(null)
   const [cropId, setCropId] = useState(null)
   const [tab, setTab] = useState('slide')
@@ -456,6 +458,18 @@ function App() {
     })
     setCropId(previous => !toggle && previous === id ? previous : null)
     setTab('slide')
+  }
+  function selectLayers(ids, { additive = false, toggleGroup = false } = {}) {
+    setSelected(previous => {
+      if (toggleGroup && ids.length && ids.every(id => previous.has(id))) {
+        const next = new Set(previous)
+        ids.forEach(id => next.delete(id))
+        return next
+      }
+      return new Set(additive ? [...previous, ...ids] : ids)
+    })
+    setCropId(null)
+    if (ids.length) setTab('slide')
   }
   function clearSelectionOnBackground(event) {
     if (!selected.size || event.button !== 0 || !(event.target instanceof Element)) return
@@ -974,6 +988,8 @@ function App() {
           <div className="canvas-toolbar">
             <span title={slideName(slide)}>{slideName(slide)}</span>
             <div className="canvas-actions">
+              <button className="icon-button" aria-label="Box select text" title="Box select text (drag over text layers)"
+                aria-pressed={boxSelect} onClick={() => { closeCrop(); setBoxSelect(active => !active) }}><SquareDashedMousePointer /></button>
               <button className="button" onClick={appendText}><Type /> Text</button>
               <button className="button" onClick={() => chooseMedia()}><ImagePlus /> Media</button>
               <button className="button icon-button" aria-label="Add video link" title="Add video link"
@@ -984,7 +1000,9 @@ function App() {
                 aria-pressed={snap} onClick={() => setSnap(value => !value)}><Magnet /></button>
             </div>
           </div>
-          <div className={'stage ' + (dropping ? 'is-dropping' : '')} onDragEnter={event => {
+          <SlideSelectionArea slide={slide} slideMount={slideMount} aspect={project.aspect} selectLayers={selectLayers}
+            boxSelect={boxSelect} cropping={cropping}
+            className={'stage' + (boxSelect ? ' box-select-active' : '') + (dropping ? ' is-dropping' : '')} onDragEnter={event => {
             if (!isFileDrag(event)) return
             event.preventDefault()
             dropDepth.current++
@@ -1006,13 +1024,14 @@ function App() {
                 style={workspacePadding(activeLayer, canvasWidth, project.aspect, viewport)}>
                 <div className="slide-mount" ref={slideMount} style={{ width: canvasWidth }}>
                   <Slide key={slide.id} slide={slide} project={displayProject} mode="edit"
-                    selected={selected} select={select} onMove={updateLayers} onResize={updateLayer} editText={editText} snap={snap}
+                    selected={selected} select={select}
+                    onMove={updateLayers} onResize={updateLayer} editText={editText} snap={snap}
                     cropping={cropping} beginCrop={beginCrop} closeCrop={closeCrop} />
                 </div>
               </div>}
             </div>
             {dropping && <div className="drop-overlay"><ImagePlus /> Drop images or videos</div>}
-          </div>
+          </SlideSelectionArea>
           <div className="canvas-footer">
             <div className="slide-position">
               <SlideJump current={current} total={project.slides.length} chooseSlide={chooseSlide} />
@@ -1027,7 +1046,8 @@ function App() {
             </div>
           </div>
         </main>
-        <Inspector tab={tab} setTab={setTab} slide={slide} project={project} selected={selected} select={select} selection={selection}
+        <Inspector tab={tab} setTab={setTab} slide={slide} project={project} selected={selected} select={select}
+          selectLayers={selectLayers} selection={selection}
           slideMount={slideMount}
           updateLayer={updateLayer} updateLayers={updateLayers}
           updateSlide={updateSlide} updateProject={updateProject}
