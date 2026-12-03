@@ -5,10 +5,11 @@ import { randomUUID, createHash } from 'node:crypto'
 import { pipeline } from 'node:stream/promises'
 import { Writable } from 'node:stream'
 import { BlobReader, ZipReader, TextWriter } from '@zip.js/zip.js/index-native.js'
+import { importPptx } from './pptx-import.mjs'
 
 const validId = /^[a-z0-9][a-z0-9-]{0,100}$/
 const jsonLimit = 64 * 1024 * 1024
-const mime = { '.json': 'application/json', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif', '.bmp': 'image/bmp' }
+const mime = { '.json': 'application/json', '.mp4': 'video/mp4', '.m4v': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif', '.bmp': 'image/bmp' }
 
 async function atomicJson(file, data) {
   const temporary = file + '.' + randomUUID() + '.tmp'
@@ -173,6 +174,29 @@ export class LocalPresentations {
       await rm(stage, { recursive: true, force: true })
     }
   }
+  async importPowerPoint(archive, originalName) {
+    await mkdir(this.root, { recursive: true })
+    const stage = await mkdtemp(path.join(this.root, '.powerpoint-'))
+    try {
+      const name = path.basename(originalName || 'PowerPoint').replace(/\.pptx$/i, '').trim().slice(0, 200) || 'PowerPoint'
+      const { project, assets, warnings } = await importPptx(archive, path.join(stage, 'media'), name)
+      const id = await this.availableId(name)
+      const lastSlideId = project.slides[0].id
+      await mkdir(path.join(stage, 'versions'))
+      await atomicJson(path.join(stage, 'deck.json'), project)
+      await atomicJson(path.join(stage, 'no-ppt-package.json'), { format: 'no-ppt', version: 1, assets, versions: [], activeSlide: 0 })
+      await atomicJson(path.join(stage, 'workspace.json'), { lastSlideId, versions: [] })
+      await rename(stage, this.folder(id))
+      try {
+        const revision = await this.revision(id)
+        await atomicJson(path.join(this.root, 'workspace.json'), { activeId: id })
+        return { id, revision, project: browserDeck(project, id), lastSlideId, versions: [], warnings }
+      } catch (error) {
+        await rm(this.folder(id), { recursive: true, force: true })
+        throw error
+      }
+    } finally { await rm(stage, { recursive: true, force: true }) }
+  }
   async save(id, { project, lastSlideId, versions, revision }) {
     const folder = this.folder(id)
     if (revision !== undefined && revision !== await this.revision(id)) {
@@ -251,7 +275,10 @@ export function localPresentationsPlugin(root) {
             end = range[1] && range[2] ? Math.min(Number(range[2]), end) : end
             if (start > end || start >= info.size) { res.writeHead(416, { 'Content-Range': `bytes */${info.size}` }); return res.end() }
           }
-          res.writeHead(req.headers.range ? 206 : 200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Accept-Ranges': 'bytes',
+          const extension = path.extname(file)
+          res.writeHead(req.headers.range ? 206 : 200, { 'Content-Type': mime[extension] || 'application/octet-stream', 'Accept-Ranges': 'bytes',
+            'X-Content-Type-Options': 'nosniff',
+            ...(extension === '.svg' && { 'Content-Security-Policy': "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'" }),
             'Cache-Control': 'no-cache', 'Content-Length': Math.max(0, end - start + 1), ...(req.headers.range ? { 'Content-Range': `bytes ${start}-${end}/${info.size}` } : {}) })
           if (req.method === 'HEAD' || !info.size) return res.end()
           return createReadStream(file, { start, end }).pipe(res)
@@ -261,13 +288,15 @@ export function localPresentationsPlugin(root) {
           return reply(200, await disk.list())
         }
         if (!['POST', 'PUT'].includes(req.method) || req.headers['x-no-ppt-local'] !== '1') return reply(403, { error: 'Invalid local write request.' })
-        if (req.method === 'POST' && url.pathname === '/api/local-presentations/unpack') {
+        const powerpoint = url.pathname === '/api/local-presentations/import-pptx'
+        if (req.method === 'POST' && (powerpoint || url.pathname === '/api/local-presentations/unpack')) {
           await mkdir(disk.root, { recursive: true })
           upload = path.join(disk.root, '.upload-' + randomUUID() + '.zip')
           let size = 0
           req.on('data', chunk => { size += chunk.length; if (size > 20 * 1024 ** 3) req.destroy(new Error('ZIP is too large.')) })
           await pipeline(req, createWriteStream(upload, { flags: 'wx' }))
-          const deck = await disk.write(() => disk.unpack(upload))
+          const deck = await disk.write(() => powerpoint
+            ? disk.importPowerPoint(upload, url.searchParams.get('name')) : disk.unpack(upload))
           return reply(200, deck)
         }
         const chunks = []

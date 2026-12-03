@@ -85,9 +85,17 @@ Store the full ordered slide list in each `deck.json`. The app resolves relative
 
 The version 1 JSON stores slides in presentation order and each slide's layers from back to front. A slide can optionally carry a **thumbnail** link for the rail and grid. Layer **x**, **y**, **w**, and **h** are percentages of slide dimensions. Text sizes use a 1600-unit design width. Text can include styled paragraph runs and text-box insets. Media layers have a **src** link with optional poster and crop. Shape layers describe their geometry, fill, and stroke. Slides and layers support simple entrance effects.
 
-## Convert a PowerPoint deck
+## Import and export PowerPoint
 
-The Windows PowerShell converter reads the archive and extracts original assets. It reconstructs slide order, media, text, basic shapes, connectors, and table cells. It converts legacy metafile pictures to PNG. Browser rendering may differ in layout and supported effects such as PowerPoint animation timelines, and it uses source fonts when available on the device.
+Choose **Import PowerPoint** from Home or the **File** menu and select a `.pptx`. The local server creates a new folder in `presentations/` with editable text, images, video, and basic shapes. It keeps embedded media in the presentation folder. Install the source fonts for closer text wrapping and line spacing.
+
+Choose **File → Export PowerPoint** to save the current slides as a `.pptx`. The export includes editable text, local images, and supported local videos. External media stays linked. Source decks can contain features such as tables, charts, custom effects, and animation timelines that the PowerPoint conversion approximates or skips. Open **conversion notes** after import or export to see reported issues by slide.
+
+The test suite includes 16:9 and 4:3 PPTX fixtures with mixed-language text, an asymmetric image crop, rotated objects, and an embedded H.264 MP4. Run `npm test` to check import, edit, export, and reopen.
+
+### Legacy converter
+
+The Windows PowerShell converter can still rebuild the original bundled deck. It also converts legacy metafiles to PNG and reconstructs basic table cell text.
 
 Regenerate the bundled deck with the command below. Stop the app server while replacing media it serves.
 

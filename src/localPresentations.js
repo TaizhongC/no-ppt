@@ -31,6 +31,14 @@ export async function unpackLocalPresentation(file) {
   return deck
 }
 
+export async function importLocalPowerPoint(file) {
+  const deck = await request('/api/local-presentations/import-pptx?' + new URLSearchParams({ name: file.name }), {
+    method: 'POST', headers: { 'X-No-Ppt-Local': '1' }, body: file,
+  })
+  remember(deck)
+  return deck
+}
+
 export const isDiskPresentation = id => diskIds.has(id)
 export async function createLocalPresentation(project, versions) {
   const deck = await request('/api/local-presentations/create', {

@@ -254,6 +254,8 @@ export function parseProject(input) {
       .map(s => ({ id: s.id, name: string(s.name, 'Untitled section') })) : [],
     editorRevision: number(input.editorRevision, 0),
     aspect: Math.min(3, Math.max(0.5, number(input.aspect, 16 / 9))),
+    pptxSize: [input.pptxSize?.width, input.pptxSize?.height].every(value =>
+      Number.isSafeInteger(value) && value > 0 && value <= 51206400) ? { ...input.pptxSize } : undefined,
     slides: input.slides.map(slide => {
       if (!Array.isArray(slide?.layers)) throw new Error('Every slide must have a layers array.')
       return {

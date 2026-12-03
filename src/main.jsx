@@ -16,7 +16,7 @@ import { activateDeck, addAsset, archivedDeckId, bundledDeckId, initializeDeckLi
   saveVersion, upgradeStarter } from './storage'
 import { youtubeVideo } from './youtube'
 import { applyAppTheme } from './theme'
-import { createLocalPresentation, isDiskPresentation, unpackLocalPresentation } from './localPresentations'
+import { createLocalPresentation, importLocalPowerPoint, isDiskPresentation, unpackLocalPresentation } from './localPresentations'
 import './style.css'
 
 const isFileDrag = event => event.dataTransfer.types.includes('Files')
@@ -200,11 +200,12 @@ function Brand({ onHome, busy }) {
     : <div className="brand">{content}</div>
 }
 
-function PresentationHome({ decks, openDeck, createDeck, choosePackage, busy }) {
+function PresentationHome({ decks, openDeck, createDeck, choosePackage, choosePowerPoint, busy }) {
   return <main className="presentation-home" aria-labelledby="presentations-heading">
     <div className="presentation-home-header">
       <h1 id="presentations-heading">Presentations</h1>
       <div className="presentation-home-actions">
+        <button className="button" type="button" disabled={busy} onClick={choosePowerPoint}><FolderOpen /> Import PowerPoint</button>
         <button className="button" type="button" disabled={busy} onClick={choosePackage}><FolderOpen /> Unpack ZIP</button>
         <button className="button present-button" type="button" disabled={busy} onClick={createDeck}><FilePlus2 /> New presentation</button>
       </div>
@@ -318,6 +319,8 @@ function App() {
   const mediaInput = useRef(null)
   const importInput = useRef(null)
   const packageInput = useRef(null)
+  const powerpointInput = useRef(null)
+  const [conversionWarnings, setConversionWarnings] = useState([])
   const textInput = useRef(null)
   const replaceTarget = useRef(null)
   const dropDepth = useRef(0)
@@ -434,10 +437,10 @@ function App() {
   }, [deckId, project, switching, slide?.id])
 
   useEffect(() => {
-    if (!notice) return
+    if (!notice || conversionWarnings.length) return
     const timeout = setTimeout(() => setNotice(''), 6600)
     return () => clearTimeout(timeout)
-  }, [notice])
+  }, [notice, conversionWarnings.length])
 
   function chooseSlide(index) {
     setSlideId(project.slides[index]?.id)
@@ -677,13 +680,48 @@ function App() {
       setTransferStatus('')
     }
   }
+  async function exportPowerPoint() {
+    setMenu(null)
+    setBusy(true)
+    setConversionWarnings([])
+    setTransferStatus('Preparing PowerPoint…')
+    const name = fileName(project.name) + '.pptx'
+    let output
+    try {
+      output = await chooseOutput(name, 'PowerPoint presentation',
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation', '.pptx')
+      const { exportPptx, browserMediaDimensions, browserImagePng } = await import('./pptxExport')
+      const { readMedia, localSource } = await import('./deckPackage')
+      const result = await exportPptx({
+        project, output, progress: setTransferStatus, mediaDimensions: browserMediaDimensions, imagePng: browserImagePng,
+        readMedia: async source => {
+          const local = localSource(source)
+          return local ? readMedia(local).catch(() => null) : null
+        },
+      })
+      if (!output) downloadFile(result.blob, name)
+      setConversionWarnings(result.warnings)
+      setNotice('PowerPoint presentation saved.')
+    } catch (error) {
+      await output?.abort().catch(() => {})
+      if (error.name !== 'AbortError') setNotice('Could not export PowerPoint. ' + error.message)
+    } finally {
+      setBusy(false)
+      setTransferStatus('')
+    }
+  }
   function choosePackage() {
     setMenu(null)
     packageInput.current.click()
   }
+  function choosePowerPoint() {
+    setMenu(null)
+    powerpointInput.current.click()
+  }
   async function openDiskPresentation(create, status) {
     if (busy) return
     setBusy(true)
+    setConversionWarnings([])
     setTransferStatus(status)
     try {
       if (deckId && library) await saveDeck(deckId, project, slide?.id)
@@ -697,6 +735,7 @@ function App() {
       openProject(created.project, created.lastSlideId)
       setHome(false)
       setNotice('Saved to presentations/' + created.id + '/. Edits will save to this folder.')
+      setConversionWarnings(created.warnings ?? [])
     } catch (error) {
       setNotice('Could not save the presentation folder. ' + error.message)
     } finally {
@@ -707,6 +746,10 @@ function App() {
   function importPackage(file) {
     if (!file) return
     return openDiskPresentation(() => unpackLocalPresentation(file), 'Extracting package to presentations/…')
+  }
+  function importPowerPoint(file) {
+    if (!file) return
+    return openDiskPresentation(() => importLocalPowerPoint(file), 'Importing PowerPoint…')
   }
   function importProject(file) {
     if (!file) return
@@ -899,15 +942,18 @@ function App() {
               importInput.current.click()
             }}><FolderOpen /> Open JSON</button>
             <button disabled={busy} onClick={choosePackage}><FolderOpen /> Unpack ZIP</button>
+            <button disabled={busy} onClick={choosePowerPoint}><FolderOpen /> Import PowerPoint</button>
             <button disabled={busy} onClick={openBundledDeck}><Layers /> Open AI Tectonism (135 slides)</button>
             {hasArchive && <button disabled={busy} onClick={openArchivedStarter}><FolderOpen /> Open archived starter draft</button>}
             <button disabled={busy} onClick={exportProject}><Download /> Export JSON</button>
+            <button disabled={busy} onClick={exportPowerPoint}><Download /> Export PowerPoint</button>
             <button disabled={busy} onClick={exportPackage}><Package /> Package ZIP</button>
           </Menu>
           <button ref={presentButton} className="button present-button" onClick={startPresentation}><Play size={15} fill="currentColor" /> Present</button>
         </div>
       </header>}
-      {home ? <PresentationHome decks={decks} openDeck={switchDeck} createDeck={createDeck} choosePackage={choosePackage} busy={busy} />
+      {home ? <PresentationHome decks={decks} openDeck={switchDeck} createDeck={createDeck} choosePackage={choosePackage}
+        choosePowerPoint={choosePowerPoint} busy={busy} />
         : grid ? <main className="sorter" aria-label="Slide grid">
         <div className="sorter-toolbar">
           <h2>Slide grid <small>{project.slides.length} slides</small></h2>
@@ -1008,11 +1054,17 @@ function App() {
       importPackage(event.target.files[0])
       event.target.value = ''
     }} />
+    <input type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden ref={powerpointInput}
+      onChange={event => { importPowerPoint(event.target.files[0]); event.target.value = '' }} />
     <div className="presenter" hidden={presentIndex === null} ref={presenter} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Presentation">
       {presentIndex !== null && <Presenter project={displayProject} index={presentIndex} setIndex={setPresentIndex}
         close={closePresentation} container={presenter} />}
     </div>
-    {notice && <div className="notice" role="status">{notice}<button className="icon-button" aria-label="Dismiss message" onClick={() => setNotice('')}><X /></button></div>}
+    {notice && <div className="notice" role="status"><div>{notice}
+      {!!conversionWarnings.length && <details className="conversion-warnings"><summary>{conversionWarnings.length} conversion notes</summary>
+        <ul>{conversionWarnings.map(message => <li key={message}>{message}</li>)}</ul>
+      </details>}</div><button className="icon-button" aria-label="Dismiss message"
+        onClick={() => { setNotice(''); setConversionWarnings([]) }}><X /></button></div>}
   </>
 }
 

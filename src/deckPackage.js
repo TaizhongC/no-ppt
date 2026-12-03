@@ -7,13 +7,13 @@ const format = 'no-ppt'
 const mediaType = /^(image|video)\/[\w.+-]+$/i
 const versionPath = number => 'versions/v' + number + '.json'
 
-function localSource(source) {
+export function localSource(source) {
   if (/^(asset:|data:)/i.test(source)) return source
   const url = new URL(source, document.baseURI)
   return url.origin === window.location.origin ? url.href : null
 }
 
-async function readMedia(source) {
+export async function readMedia(source) {
   if (source.startsWith('asset:')) {
     const blob = await getAsset(source)
     if (blob) return blob

@@ -21,4 +21,5 @@
 /public/starter.json
 *-v[0-9]*.json
 *.pptx
+!/scripts/fixtures/*.pptx
 *.zip
