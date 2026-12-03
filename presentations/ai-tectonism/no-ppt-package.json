@@ -1,7 +1,7 @@
 {
   "format": "no-ppt",
   "version": 1,
-  "activeSlide": 0,
+  "activeSlide": 39,
   "assets": [
     {
       "path": "./media/0001.mp4",
@@ -2570,6 +2570,146 @@
     {
       "path": "./media/0642.jpg",
       "type": "image/jpeg"
+    },
+    {
+      "path": "./media/parametric-v2-image2.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image20.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image21.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image22.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image23.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image24.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image25.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image26.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image27.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image28.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image29.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image3.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image30.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image31.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image32.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image33.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image34.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image35.jpeg",
+      "type": "image/jpeg"
+    },
+    {
+      "path": "./media/parametric-v2-image36.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image37.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image38.jpeg",
+      "type": "image/jpeg"
+    },
+    {
+      "path": "./media/parametric-v2-image39.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image4.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image40.jpeg",
+      "type": "image/jpeg"
+    },
+    {
+      "path": "./media/parametric-v2-image41.jpeg",
+      "type": "image/jpeg"
+    },
+    {
+      "path": "./media/parametric-v2-image42.jpeg",
+      "type": "image/jpeg"
+    },
+    {
+      "path": "./media/parametric-v2-image43.jpeg",
+      "type": "image/jpeg"
+    },
+    {
+      "path": "./media/parametric-v2-image5.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image6.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "path": "./media/parametric-v2-image7.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-image8.png",
+      "type": "image/png"
+    },
+    {
+      "path": "./media/parametric-v2-media1.mp4",
+      "type": "video/mp4"
+    },
+    {
+      "path": "./media/upload-266967597768cb60b3a1da14ee743fadadc7426a06902ee335bc01866ab4891e.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "path": "./media/upload-c5b0dd39340fa0b5ca5fdd11ee89894faefaa65698cd434ee0dccd46227e3a51.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "path": "./media/upload-dd64d11c986193abdb5c98074f0b53e01a9f25a55e0ab07c45d672a471ca1f27.jpg",
+      "type": "image/jpeg"
     }
   ],
   "previews": {
@@ -2686,6 +2826,16 @@
     "./media/0503.jpeg": "./media/0504.jpg"
   },
   "versions": [
+    {
+      "number": 6,
+      "message": "added few slides",
+      "date": "2026-11-27T14:07:45.103Z"
+    },
+    {
+      "number": 5,
+      "message": "中文版修正",
+      "date": "2026-11-26T00:37:51.729Z"
+    },
     {
       "number": 4,
       "message": "中文版 — Chinese translation",

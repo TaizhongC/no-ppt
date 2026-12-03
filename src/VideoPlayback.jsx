@@ -145,6 +145,9 @@ export function YouTubeMedia({ video, mode, active, hovered, autoplay }) {
         },
         onStateChange: event => {
           if (dispose) return
+          if (!editing && event.data === YT.PlayerState.ENDED && document.activeElement === instance?.getIframe()) {
+            surface.current.closest('.presenter')?.focus({ preventScroll: true })
+          }
           if (editing) {
             setPlaying(event.data === 1)
             sample()

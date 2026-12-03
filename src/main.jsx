@@ -250,7 +250,7 @@ function Presenter({ project, index, setIndex, close, container }) {
     const handle = event => {
       if (event.key === 'Escape') { event.preventDefault(); close(); return }
       if (event.target.closest('button,video') && event.key === ' ') return
-      const next = ['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)
+      const next = ['Enter', 'ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)
       const previous = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)
       if (next || previous || event.key === 'Home' || event.key === 'End') {
         if (event.target.closest('video') && event.key.startsWith('Arrow')) return
