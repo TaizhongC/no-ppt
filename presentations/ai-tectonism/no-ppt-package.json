@@ -1,7 +1,7 @@
 {
   "format": "no-ppt",
   "version": 1,
-  "activeSlide": 39,
+  "activeSlide": 0,
   "assets": [
     {
       "path": "./media/0001.mp4",
@@ -2826,6 +2826,11 @@
     "./media/0503.jpeg": "./media/0504.jpg"
   },
   "versions": [
+    {
+      "number": 7,
+      "message": "Final",
+      "date": "2026-12-03T03:39:10.210Z"
+    },
     {
       "number": 6,
       "message": "added few slides",

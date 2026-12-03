@@ -11177,6 +11177,22 @@
       "transition": "none",
       "layers": [
         {
+          "id": "d0a91a2d-23d2-4300-a355-e74948b0a964",
+          "type": "image",
+          "x": 0,
+          "y": 0.003510369738313873,
+          "w": 100,
+          "h": 99.99297926052337,
+          "rotation": 0,
+          "animation": "none",
+          "label": "Picture 9",
+          "src": "/presentations/zha-coverslide-ppt-template/media/0002.png",
+          "fit": "fill",
+          "flipX": false,
+          "flipY": false,
+          "poster": ""
+        },
+        {
           "id": "3b5d67d2-aea3-42ff-b80e-b084c69552a7",
           "type": "text",
           "x": 4.03,
@@ -11187,30 +11203,15 @@
           "animation": "none",
           "label": "Title",
           "text": "图像生成之后，建筑智能在哪里？",
-          "size": 62.22,
+          "size": 48,
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
-          "paragraphs": [
-            {
-              "runs": [
-                {
-                  "size": 62.22,
-                  "weight": 700,
-                  "italic": false,
-                  "font": "Aptos Display",
-                  "color": "#191b19",
-                  "text": "图像生成之后，建筑智能在哪里？"
-                }
-              ],
-              "leading": 1.15
-            }
-          ],
-          "font": "Aptos Display",
+          "font": "",
           "insets": {
             "left": 0,
             "right": 0,
@@ -11218,7 +11219,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "d4298778-7fca-4b48-8067-7d8034ed9afe",
@@ -11235,7 +11237,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11247,7 +11249,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "从图像生成到建筑智能"
                 }
               ],
@@ -11262,7 +11264,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "e4fd2822-68d0-4013-9775-ef9779126263",
@@ -11279,7 +11282,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11291,7 +11294,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "01"
                 }
               ],
@@ -11306,7 +11309,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "1dfea111-454d-45bc-8149-d4cd9d63c8f7",
@@ -11323,7 +11327,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11335,7 +11339,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "几何"
                 }
               ],
@@ -11350,7 +11354,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "54c92fc3-89c8-41a3-8b2c-cacd682d344d",
@@ -11367,7 +11372,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11379,7 +11384,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "形态如何被表达、"
                 }
               ],
@@ -11392,7 +11397,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "控制与修改？"
                 }
               ],
@@ -11407,7 +11412,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "ab3e9e19-8ada-4837-ab70-11f8e36475d1",
@@ -11424,7 +11430,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11436,7 +11442,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "02"
                 }
               ],
@@ -11451,7 +11457,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "9b2f84ff-4f65-4090-95ff-d76f8f50e8f9",
@@ -11468,7 +11475,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11480,7 +11487,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "性能"
                 }
               ],
@@ -11495,7 +11502,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "a1e25e68-2e58-4941-a7af-752ea12c6c29",
@@ -11512,7 +11520,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11524,7 +11532,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "结构与环境条件"
                 }
               ],
@@ -11537,7 +11545,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "如何参与设计判断？"
                 }
               ],
@@ -11552,7 +11560,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "43cc6319-e920-4f80-a025-e8714ea79ab8",
@@ -11569,7 +11578,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11581,7 +11590,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "03"
                 }
               ],
@@ -11596,7 +11605,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "6dcef43a-e126-4d48-8515-4feefe1b9eea",
@@ -11613,7 +11623,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11625,7 +11635,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "建造"
                 }
               ],
@@ -11640,7 +11650,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "a4b8a19c-5238-4529-946f-9a5e0a3157ad",
@@ -11657,7 +11668,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11669,7 +11680,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "材料与构件逻辑"
                 }
               ],
@@ -11682,7 +11693,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "如何进入生成过程？"
                 }
               ],
@@ -11697,7 +11708,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "a0495a3d-6c5b-46e2-a8b0-35db6e00e576",
@@ -11714,7 +11726,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#494d49",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -11726,7 +11738,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#494d49",
+                  "color": "#ffffff",
                   "text": "研究目标：将建筑知识转化为可表达、可学习、可检验的设计信息。"
                 }
               ],
@@ -11741,7 +11753,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         }
       ],
       "sectionId": "3c49c40b-37c6-4665-b3ef-b9e6f641060d"
@@ -32016,20 +32029,26 @@
       "transition": "none",
       "layers": [
         {
-          "id": "204221f7-64b0-4840-b5c3-97fc37423ae5",
+          "id": "051f1136-8ebb-4624-854d-0ca8bc1880f9",
           "type": "image",
-          "x": 4.03,
-          "y": 25,
-          "w": 91.94,
-          "h": 67,
+          "x": -0.2117,
+          "y": 0,
+          "w": 100.4234,
+          "h": 100,
           "rotation": 0,
           "animation": "none",
-          "label": "parametric-v2-image8.png",
-          "src": "./media/parametric-v2-image8.png",
-          "fit": "cover",
+          "label": "Google Shape;466;p50",
+          "src": "/presentations/261123-parametricmodellingguidelines-v2/media/0008.png",
+          "fit": "fill",
           "flipX": false,
           "flipY": false,
-          "poster": ""
+          "poster": "",
+          "crop": {
+            "left": 0,
+            "top": 0.028926411479776034,
+            "right": 0,
+            "bottom": 0.1308217719006036
+          }
         },
         {
           "id": "36151643-06f9-452d-b030-a642c710baab",
@@ -32042,30 +32061,15 @@
           "animation": "none",
           "label": "Title",
           "text": "Volu：从计算模型到实体建造",
-          "size": 62.22,
+          "size": 48,
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
-          "paragraphs": [
-            {
-              "runs": [
-                {
-                  "size": 62.22,
-                  "weight": 700,
-                  "italic": false,
-                  "font": "Aptos Display",
-                  "color": "#191b19",
-                  "text": "Volu：从计算模型到实体建造"
-                }
-              ],
-              "leading": 1.15
-            }
-          ],
-          "font": "Aptos Display",
+          "font": "",
           "insets": {
             "top": 6,
             "right": 12,
@@ -32073,7 +32077,8 @@
             "left": 12
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "d304c37d-4fa0-4b72-8fdd-23189b9e8eaa",
@@ -32090,7 +32095,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -32102,7 +32107,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "Volu 展亭｜美国，迈阿密"
                 }
               ],
@@ -32117,7 +32122,8 @@
             "left": 12
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "040b27e5-98b0-4da2-b8c2-504928627ebf",
@@ -33079,8 +33085,8 @@
         {
           "id": "b79daa66-67d6-4c53-b315-d931d42bc546",
           "type": "image",
-          "x": 6.5244,
-          "y": 16.1772,
+          "x": 6.307,
+          "y": 19.589,
           "w": 46.1859,
           "h": 74.8228,
           "rotation": 0,
@@ -34248,6 +34254,22 @@
       "transition": "none",
       "layers": [
         {
+          "id": "261a0a23-0dba-478b-a4d8-80b5ca2a1663",
+          "type": "image",
+          "x": 0,
+          "y": 0.003510369738313873,
+          "w": 100,
+          "h": 99.99297926052337,
+          "rotation": 0,
+          "animation": "none",
+          "label": "Picture 5",
+          "src": "/presentations/zha-coverslide-ppt-template/media/0004.png",
+          "fit": "fill",
+          "flipX": false,
+          "flipY": false,
+          "poster": ""
+        },
+        {
           "id": "0c932a8a-46bc-4737-a052-92963fc6e773",
           "type": "text",
           "x": 4.03,
@@ -34258,30 +34280,15 @@
           "animation": "none",
           "label": "Title",
           "text": "生成之后，如何判断设计是否成立？",
-          "size": 62.22,
+          "size": 48,
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
-          "paragraphs": [
-            {
-              "runs": [
-                {
-                  "size": 62.22,
-                  "weight": 700,
-                  "italic": false,
-                  "font": "Aptos Display",
-                  "color": "#191b19",
-                  "text": "生成之后，如何判断设计是否成立？"
-                }
-              ],
-              "leading": 1.15
-            }
-          ],
-          "font": "Aptos Display",
+          "font": "",
           "insets": {
             "left": 0,
             "right": 0,
@@ -34289,7 +34296,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "5f5cdb2e-c5a8-423f-9046-93a29b1eb304",
@@ -34306,7 +34314,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34318,7 +34326,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "计算与验证基础"
                 }
               ],
@@ -34333,7 +34341,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "2dca3bbe-0a57-4128-842c-be72399f5cca",
@@ -34350,7 +34359,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34362,7 +34371,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "01"
                 }
               ],
@@ -34377,7 +34386,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "5195d701-c59f-48e8-b4ed-db062f9895ae",
@@ -34394,7 +34404,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34406,7 +34416,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "几何可控"
                 }
               ],
@@ -34421,7 +34431,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "b77bb66b-fce4-4c99-ac65-5d44e1e8ca26",
@@ -34438,7 +34449,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34450,7 +34461,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "检查形态、构件与"
                 }
               ],
@@ -34463,7 +34474,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "制造精度。"
                 }
               ],
@@ -34478,7 +34489,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "c02cfe33-cb35-408a-abc2-35fbad0fa482",
@@ -34495,7 +34507,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34507,7 +34519,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "02"
                 }
               ],
@@ -34522,7 +34534,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "c0b83fcc-540d-46f3-9404-f2377a38c90c",
@@ -34539,7 +34552,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34551,7 +34564,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "性能可查"
                 }
               ],
@@ -34566,7 +34579,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "6553f491-8314-46d6-84a2-763433ccdfa9",
@@ -34583,7 +34597,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34595,7 +34609,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "用结构与环境分析"
                 }
               ],
@@ -34608,7 +34622,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "支持设计判断。"
                 }
               ],
@@ -34623,7 +34637,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "c5f6d726-93c8-4aaa-9433-b828408a64bb",
@@ -34640,7 +34655,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34652,7 +34667,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "03"
                 }
               ],
@@ -34667,7 +34682,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "65478e99-127c-403e-b23a-eae0add5d53e",
@@ -34684,7 +34700,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34696,7 +34712,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "生产可接"
                 }
               ],
@@ -34711,7 +34727,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "f9a2b98b-936a-4fb9-a798-8c7f1ad78881",
@@ -34728,7 +34745,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34740,7 +34757,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "将设计模型连接到"
                 }
               ],
@@ -34753,7 +34770,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "材料、构件与生产流程。"
                 }
               ],
@@ -34768,7 +34785,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "ec0f5fd1-5e28-4797-bda5-6120a48bbb21",
@@ -34785,7 +34803,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#494d49",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -34797,7 +34815,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#494d49",
+                  "color": "#ffffff",
                   "text": "生成提供候选；计算与验证提供判断依据。"
                 }
               ],
@@ -34812,7 +34830,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         }
       ],
       "sectionId": "7f3511b2-894b-45ea-b454-6df7dafe71f9"
@@ -43671,6 +43690,22 @@
       "transition": "none",
       "layers": [
         {
+          "id": "aee63557-094a-410c-9bf9-2e7cb2b9ab89",
+          "type": "image",
+          "x": 0,
+          "y": 0.003510369738313873,
+          "w": 100,
+          "h": 99.99297926052337,
+          "rotation": 0,
+          "animation": "none",
+          "label": "Picture 9",
+          "src": "/presentations/zha-coverslide-ppt-template/media/0002.png",
+          "fit": "fill",
+          "flipX": false,
+          "flipY": false,
+          "poster": ""
+        },
+        {
           "id": "3e32e6e7-1374-408b-8540-aaca348a13e2",
           "type": "text",
           "x": 4.03,
@@ -43681,30 +43716,15 @@
           "animation": "none",
           "label": "Title",
           "text": "从训练样本走向设计验证",
-          "size": 62.22,
+          "size": 48,
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
-          "paragraphs": [
-            {
-              "runs": [
-                {
-                  "size": 62.22,
-                  "weight": 700,
-                  "italic": false,
-                  "font": "Aptos Display",
-                  "color": "#191b19",
-                  "text": "从训练样本走向设计验证"
-                }
-              ],
-              "leading": 1.15
-            }
-          ],
-          "font": "Aptos Display",
+          "font": "",
           "insets": {
             "left": 0,
             "right": 0,
@@ -43712,7 +43732,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "463d7947-be1b-4ef2-9ee1-db0b9e86dddd",
@@ -43729,7 +43750,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -43741,7 +43762,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "下一步的研究评估框架"
                 }
               ],
@@ -43756,7 +43777,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "a42e8b3b-eea2-44ab-b737-5b24a592c38e",
@@ -43773,7 +43795,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -43785,7 +43807,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "01"
                 }
               ],
@@ -43800,7 +43822,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "87c5c406-33cb-48d6-bff7-6638de348c4e",
@@ -43817,7 +43840,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -43829,7 +43852,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "任务与约束"
                 }
               ],
@@ -43844,7 +43867,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "37a75c09-fac2-4520-8403-2600fd8de3df",
@@ -43861,7 +43885,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -43873,7 +43897,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "明确设计任务、"
                 }
               ],
@@ -43886,7 +43910,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "输入条件与对照方法。"
                 }
               ],
@@ -43901,7 +43925,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "1ef88633-98f7-4364-a15f-96490b84f1bf",
@@ -43918,7 +43943,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -43930,7 +43955,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "02"
                 }
               ],
@@ -43945,7 +43970,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "b5db60ae-3e0d-4dd9-af1b-88b107ff1f96",
@@ -43962,7 +43988,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -43974,7 +44000,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "生成与检查"
                 }
               ],
@@ -43989,7 +44015,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "f1eef018-4b14-46a3-aacd-21e0a37b3a9a",
@@ -44006,7 +44033,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -44018,7 +44045,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "比较生成候选，"
                 }
               ],
@@ -44031,7 +44058,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "检查几何与性能约束。"
                 }
               ],
@@ -44046,7 +44073,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "58990319-7af3-464e-ad78-df6865b200b6",
@@ -44063,7 +44091,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -44075,7 +44103,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "03"
                 }
               ],
@@ -44090,7 +44118,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "2b18eab0-ef3a-438a-8db1-cbc887c0b7b2",
@@ -44107,7 +44136,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -44119,7 +44148,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "设计师判断"
                 }
               ],
@@ -44134,7 +44163,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "be502b07-b669-44c6-ba46-1b1e3c0f4b65",
@@ -44151,7 +44181,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -44163,7 +44193,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "记录失败与修正，"
                 }
               ],
@@ -44176,7 +44206,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "评估实际设计价值。"
                 }
               ],
@@ -44191,7 +44221,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "00f11b27-0f68-4c7c-9c0b-5bf8abdf5629",
@@ -44208,7 +44239,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#494d49",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -44220,7 +44251,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#494d49",
+                  "color": "#ffffff",
                   "text": "拟开展的验证：在同一任务下比较输入、生成结果、计算检查与人工修正。"
                 }
               ],
@@ -44235,7 +44266,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         }
       ],
       "sectionId": "e623891c-fc38-4b49-874a-e5ef44a3205c"
@@ -47583,6 +47615,22 @@
       "transition": "none",
       "layers": [
         {
+          "id": "d2108494-072a-4efb-8bd6-b08a2e5b8d9a",
+          "type": "image",
+          "x": 0,
+          "y": 0.003510369738313873,
+          "w": 100,
+          "h": 99.99297926052337,
+          "rotation": 0,
+          "animation": "none",
+          "label": "Picture 7",
+          "src": "/presentations/zha-coverslide-ppt-template/media/0006.png",
+          "fit": "fill",
+          "flipX": false,
+          "flipY": false,
+          "poster": ""
+        },
+        {
           "id": "0775c27c-e6eb-44b2-8ced-6c58ff164778",
           "type": "text",
           "x": 4.03,
@@ -47593,30 +47641,15 @@
           "animation": "none",
           "label": "Title",
           "text": "从图像生成到建筑智能",
-          "size": 62.22,
+          "size": 48,
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
-          "paragraphs": [
-            {
-              "runs": [
-                {
-                  "size": 62.22,
-                  "weight": 700,
-                  "italic": false,
-                  "font": "Aptos Display",
-                  "color": "#191b19",
-                  "text": "从图像生成到建筑智能"
-                }
-              ],
-              "leading": 1.15
-            }
-          ],
-          "font": "Aptos Display",
+          "font": "",
           "insets": {
             "left": 0,
             "right": 0,
@@ -47624,7 +47657,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "b107e40a-da75-4355-b036-d74d70e0930b",
@@ -47641,7 +47675,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -47653,7 +47687,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "让建筑知识进入生成、判断与建造"
                 }
               ],
@@ -47668,7 +47702,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "2917fa8e-4a46-4d68-9a41-4fc2728ca281",
@@ -47685,7 +47720,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -47697,7 +47732,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "01"
                 }
               ],
@@ -47712,7 +47747,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "7f226c31-ba66-47eb-b74b-4618e6e7229e",
@@ -47729,7 +47765,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -47741,7 +47777,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "AI 扩展探索"
                 }
               ],
@@ -47756,7 +47792,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "f5a149a9-b1d2-4a11-8c9e-049b43d0e8bc",
@@ -47773,7 +47810,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -47785,7 +47822,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "帮助组织信息，"
                 }
               ],
@@ -47798,7 +47835,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "探索更多设计可能。"
                 }
               ],
@@ -47813,7 +47850,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "29788328-6d93-40a8-83ec-c0b21e18f160",
@@ -47830,7 +47868,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -47842,7 +47880,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "02"
                 }
               ],
@@ -47857,7 +47895,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "3c1b0fed-45d5-485e-aaf1-afd2150d8350",
@@ -47874,7 +47913,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -47886,7 +47925,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "计算支持判断"
                 }
               ],
@@ -47901,7 +47940,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "812390f2-03d6-407e-88f9-f3ab44a0d338",
@@ -47918,7 +47958,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -47930,7 +47970,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "提供几何约束、"
                 }
               ],
@@ -47943,7 +47983,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "性能分析与制造逻辑。"
                 }
               ],
@@ -47958,7 +47998,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "1cfe98b3-73da-44ec-8735-a8a31b8b36a0",
@@ -47975,7 +48016,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#777777",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -47987,7 +48028,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#777777",
+                  "color": "#ffffff",
                   "text": "03"
                 }
               ],
@@ -48002,7 +48043,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "84e1d8a1-9667-4a5f-a9a7-892798ec0eaa",
@@ -48019,7 +48061,7 @@
           "weight": 700,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -48031,7 +48073,7 @@
                   "weight": 700,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "建筑师连接价值"
                 }
               ],
@@ -48046,7 +48088,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "e66f4ee3-9a71-47ee-ab35-a555004ef724",
@@ -48063,7 +48106,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#191b19",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -48075,7 +48118,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "把生成结果转化为"
                 }
               ],
@@ -48088,7 +48131,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#191b19",
+                  "color": "#ffffff",
                   "text": "对人有价值的空间。"
                 }
               ],
@@ -48103,7 +48146,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         },
         {
           "id": "ad3a3e83-22d4-4a04-bc79-d20a257b6d89",
@@ -48120,7 +48164,7 @@
           "weight": 400,
           "italic": false,
           "align": "left",
-          "color": "#494d49",
+          "color": "#ffffff",
           "flipX": false,
           "flipY": false,
           "backing": false,
@@ -48132,7 +48176,7 @@
                   "weight": 400,
                   "italic": false,
                   "font": "Aptos",
-                  "color": "#494d49",
+                  "color": "#ffffff",
                   "text": "研究的方向：让生成、验证与设计决策形成可追溯的工作流程。"
                 }
               ],
@@ -48147,7 +48191,8 @@
             "bottom": 0
           },
           "anchor": "top",
-          "noWrap": false
+          "noWrap": false,
+          "role": "custom"
         }
       ],
       "sectionId": "0e1bfefe-635c-4e81-88ec-3d15047ab226"
